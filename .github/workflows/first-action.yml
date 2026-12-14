@@ -1,0 +1,31 @@
+
+name: My First CI Pipeline
+
+# When should this workflow run?
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# What should GitHub execute?
+jobs:
+  first-job:
+    name: My First Job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Get our repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Print a message
+      - name: Say Hello
+        run: echo "Hello! My first GitHub Action is running!"
+
+      # Step 3: Run a simple test
+      - name: Run a test
+        run: |
+          echo "Running tests..."
+          test 10 -eq 10
+          echo "All tests passed!"
